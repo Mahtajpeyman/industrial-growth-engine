@@ -6,8 +6,7 @@
         "httpMethod": "POST",
         "path": "industrial-growth-intake",
         "authentication": "headerAuth",
-        "responseMode": "lastNode",
-        "responseData": "firstEntryJson",
+        "responseMode": "responseNode",
         "options": {}
       },
       "id": "8bddf022-fc24-4232-8695-0af88482746f",
@@ -29,7 +28,15 @@
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={{ $json.body }}",
-        "options": {}
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          }
+        }
       },
       "name": "Account upsert",
       "type": "n8n-nodes-base.httpRequest",
@@ -39,6 +46,23 @@
         0
       ],
       "id": "ff36b0b1-55d8-4c71-81cd-59ed6e2bde75"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json.body }}",
+        "options": {
+          "responseCode": "={{ $json.statusCode }}"
+        }
+      },
+      "id": "c1261cd5-5af2-47a5-b44d-ccaab6f7a912",
+      "name": "Return API status and body",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        600,
+        0
+      ]
     }
   ],
   "connections": {
@@ -47,6 +71,17 @@
         [
           {
             "node": "Account upsert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Account upsert": {
+      "main": [
+        [
+          {
+            "node": "Return API status and body",
             "type": "main",
             "index": 0
           }

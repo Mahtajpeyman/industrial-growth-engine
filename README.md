@@ -2,7 +2,7 @@
 
 A privacy-first B2B growth engineering portfolio project. The hypothetical product is sales-operations automation for vendors of industrial AI, robotics and factory automation. It is not a real employer, customer database or venture.
 
-[Open interactive benchmark dashboard](index.html) · [Benchmark results](benchmark.json) · [Workflow](n8n_intake.json)
+[Open live interactive benchmark dashboard](https://mahtajpeyman.github.io/industrial-growth-engine/) · [Benchmark results](benchmark.json) · [Workflow](n8n_intake.json)
 
 ## Business question
 
@@ -15,7 +15,8 @@ Which industrial technology vendors should a small growth team research first, a
 | Clay evidence enrichment | 20 completed | Live company-level research |
 | Claimed industrial solution fit | 16 yes, 4 unknown | Clay evidence classification, not independently verified |
 | Synthetic scale test | 100 unique accounts, 102 events | Repeatable local run |
-| Duplicate webhook replay | 1 suppressed | Local SQLite/HTTP logic |
+| Native n8n integration | 100 accounts processed; authenticated webhook, scoring, upsert, replay and error handling passed | n8n 2.50.15 loopback runtime; synthetic data only |
+| Duplicate webhook replay | 1 suppressed | Verified through n8n and SQLite |
 | Tier A / B / C | 40 / 40 / 20 | Fictional signals, not measured market proportions |
 | Drafts queued | 40 | Fictional; review required |
 | Live CRM writes and emails | 0 | Intentional safe mode |
@@ -47,14 +48,14 @@ python -m unittest -v
 python growth_engine.py demo --db demo.db --out output
 # Open output/demo_dashboard.html locally
 ```
-The database path must not already exist. For webhook tests run `GTM_TOKEN=local-test-secret python growth_engine.py serve` and import `n8n_intake.json` into an isolated n8n instance, configuring Header Auth credentials. The n8n workflow is a template, not runtime-validated here.
+The database path must not already exist. For webhook tests run `GTM_TOKEN=local-test-secret python growth_engine.py serve` and import `n8n_intake.json` into an isolated n8n instance, configuring Header Auth credentials. The webhook returns the Python API status and response body. The native n8n runtime test generates temporary credentials, starts both services on loopback, and sends 100 fictional accounts through the published workflow. Run with n8n 2.50.15 installed: `python test_n8n_runtime.py`. See [runtime evidence](N8N_TEST_RESULTS.txt). The instance is shut down after testing.
 
 ## Integration status
 - **Clay:** live 20-company search and custom evidence enrichment, results kept private.
 - **HubSpot:** CSV upsert preview and local CRM state; no write to a real portal; a dedicated test portal is required to exercise the live connector.
-- **Lemlist:** campaign drafts exported to CSV; no campaign created in a live workspace and no sends.
+- **Lemlist:** campaign drafts exported to CSV; no campaign created in a live workspace and no external sends. A separate controlled self-email delivery test via Gmail passed; this did not exercise Lemlist or the n8n pipeline.
 - **Claude:** structured-output adapter with mocked transport test; actual API usage requires opt-in credentials.
 - **Sales Navigator:** input schema inspired by account exports, no direct integration claimed.
-- **n8n:** importable authenticated webhook template; Python endpoint tested.
+- **n8n:** native runtime verified with 100 accounts, authenticated webhook, score validation, correct 201/200/400/403 responses, replay protection, upsert and invalid input rejection. No persistent hosted n8n service.
 
 See [Prompt design and review](PROMPTS.md) for the reasoning and human gates.

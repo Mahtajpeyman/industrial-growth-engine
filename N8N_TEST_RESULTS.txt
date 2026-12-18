@@ -1,0 +1,14 @@
+Native n8n integration acceptance run | 2026-12-18
+Synthetic test, ephemeral loopback workflow; no external campaigns or customer data.
+n8n version: 2.50.15
+Successfully imported 1 credential.
+Successfully imported 1 workflow.
+PASS unauthenticated webhook rejected: 403
+PASS authenticated n8n -> Python -> SQLite: created [100, 100]
+PASS exact event replay suppressed
+PASS account upsert without duplicate
+PASS same-event conflicting payload rejected: 400
+PASS non-fictional domain rejected: 400
+PASS 99 additional accounts through actual webhook (2.59s local, not production throughput)
+PASS final state: 100 unique accounts / A40 B40 C20 / 0 live writes / 0 sends
+Process exit code: 0
