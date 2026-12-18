@@ -52,6 +52,7 @@ def normalize(row):
     return result
 
 def score(signals):
+    if not isinstance(signals,dict) or set(signals)!=set(WEIGHTS) or any(v is not None and type(v) is not bool for v in signals.values()): raise ValueError('invalid score signals')
     lo=sum(w for k,w in WEIGHTS.items() if signals[k] is True)
     hi=sum(w for k,w in WEIGHTS.items() if signals[k] is not False)
     coverage=sum(w for k,w in WEIGHTS.items() if signals[k] is not None)
@@ -72,9 +73,10 @@ def research(row, provider='offline', transport=None):
             with urlopen(req,timeout=30) as r: response=json.load(r)
         except (HTTPError,URLError,TimeoutError) as e: raise ValueError('Claude request failed; no draft generated') from e
     try:
+        if response.get('stop_reason')=='max_tokens': raise ValueError('truncated response')
         text=''.join(b['text'] for b in response['content'] if b['type']=='text'); parsed=json.loads(text)
-        if set(parsed)!={'hypothesis','discovery_question'} or not all(isinstance(v,str) and 0<len(v)<=500 and '@' not in v for v in parsed.values()): raise ValueError()
-    except (TypeError,KeyError,ValueError) as e: raise ValueError('invalid Claude structured output; manual review required') from e
+        if not isinstance(parsed,dict) or set(parsed)!={'hypothesis','discovery_question'} or not all(isinstance(v,str) and 0<len(v.strip())<=500 and len(v)<=500 and '@' not in v for v in parsed.values()): raise ValueError()
+    except (AttributeError,TypeError,KeyError,ValueError) as e: raise ValueError('invalid Claude structured output; manual review required') from e
     return {**parsed,'provider':'claude_requires_review'}
 
 def connect(path):
@@ -140,11 +142,15 @@ def simulate_reply(path,domain,category):
     return {'category':category,'next_action':REPLY_ACTION[category],'live_reply':False}
 
 def classify_reply(text):
-    s=text.casefold()
-    if re.search(r'\b(unsubscribe|remove me|stop emailing|opt out)\b',s): return 'unsubscribe'
-    if re.search(r'\b(not interested|no thanks|not relevant)\b',s): return 'not_interested'
-    if re.search(r'\b(not now|later|next quarter|next year)\b',s): return 'not_now'
+    if not isinstance(text,str): return 'unknown'
+    s=text.casefold().replace('’', "'")
+    s='\n'.join(line for line in s.splitlines() if not line.lstrip().startswith('>'))
+    if s.strip()=='stop' or re.search(r'\b(un[ -]?subscribe[d]?|remove me|stop emailing|opt[ -]out|do not contact|don.t contact|stop contacting|take me off your list|do not email|stop sending me emails|abmelden)\b',s): return 'unsubscribe'
+    if re.search(r'\b(not interested|no thanks|not relevant|no longer interested|not a fit|kein interesse)\b',s): return 'not_interested'
+    if re.search(r'\b(not now|next quarter|next year|nicht jetzt)\b',s): return 'not_now'
+    if re.search(r'\b(no|not|never|cannot|can.t|don.t|do not|won.t)\b',s): return 'unknown'
     if re.search(r'\b(book|meeting|interested|schedule|demo)\b',s): return 'interested'
+    if re.search(r'\blater\b',s): return 'not_now'
     return 'unknown'
 
 def snapshot(path):
@@ -189,7 +195,7 @@ def serve(path,port,token):
         def respond(self,status,p):
             b=json.dumps(p).encode(); self.send_response(status); self.send_header('Content-Type','application/json'); self.send_header('Content-Length',str(len(b))); self.end_headers(); self.wfile.write(b)
         def handle_request(self,method):
-            if not compare_digest(self.headers.get('Authorization',''),'Bearer '+token): return self.respond(401,{'error':'authentication required'})
+            if not compare_digest(self.headers.get('Authorization','').encode('utf-8'),('Bearer '+token).encode('utf-8')): return self.respond(401,{'error':'authentication required'})
             try:
                 if method=='GET' and self.path=='/api/metrics': return self.respond(200,snapshot(path)['metrics'])
                 if method!='POST' or self.path!='/webhook/accounts': return self.respond(404,{'error':'not found'})
