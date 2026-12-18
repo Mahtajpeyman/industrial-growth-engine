@@ -1,0 +1,60 @@
+# Industrial Growth Engine
+
+A privacy-first B2B growth engineering portfolio project. The hypothetical product is sales-operations automation for vendors of industrial AI, robotics and factory automation. It is not a real employer, customer database or venture.
+
+[Open interactive benchmark dashboard](index.html) · [Benchmark results](benchmark.json) · [Workflow](n8n_intake.json)
+
+## Business question
+
+Which industrial technology vendors should a small growth team research first, and how can we keep low-confidence data and duplicate accounts out of the outbound queue?
+
+## Results and evidence
+| Evaluation | Result | Scope |
+|---|---:|---|
+| Clay company discovery | 20 company records | Live search, limited by plan |
+| Clay evidence enrichment | 20 completed | Live company-level research |
+| Claimed industrial solution fit | 16 yes, 4 unknown | Clay evidence classification, not independently verified |
+| Synthetic scale test | 100 unique accounts, 102 events | Repeatable local run |
+| Duplicate webhook replay | 1 suppressed | Local SQLite/HTTP logic |
+| Tier A / B / C | 40 / 40 / 20 | Fictional signals, not measured market proportions |
+| Drafts queued | 40 | Fictional; review required |
+| Live CRM writes and emails | 0 | Intentional safe mode |
+
+Real company names, URLs, source descriptions and individual contacts are **not included** in the repository. No startup or customer data is used. There is no live campaign, pipeline revenue, conversion rate or measured cost saving. Cost and productivity claims require paired manual-versus-automated trials.
+
+## Workflow
+```mermaid
+flowchart LR
+  A[Clay or account CSV] --> B[Authenticated n8n intake]
+  B --> C[Validate and deduplicate]
+  C --> D[Evidence-based ICP score]
+  D --> E[Local CRM upsert preview]
+  D --> F[Research prompt]
+  F --> G[Draft approval queue]
+  G --> H[Lemlist-ready draft preview]
+  G --> I[Simulated reply triage]
+  C --> J[Audit log]
+```
+
+**ICP model:** solution fit 35, B2B model 25, growth-operations need 25, scale 15. Unknown is neither true nor false: each account has a lower and upper fit score, plus weighted evidence coverage. Tier A requires lower score ≥70 and coverage ≥75; B requires upper score ≥70. These illustrative weights are hypotheses, not a trained or validated propensity model.
+
+The optional Claude adapter uses a structured prompt and rejects malformed output. Offline mode uses deterministic templates. No personal data; research evidence is treated as untrusted input. Draft review and reply suppression are explicit states. The public demo rejects any real domain.
+
+## Run locally
+Python 3.10+; standard library only.
+```bash
+python -m unittest -v
+python growth_engine.py demo --db demo.db --out output
+# Open output/demo_dashboard.html locally
+```
+The database path must not already exist. For webhook tests run `GTM_TOKEN=local-test-secret python growth_engine.py serve` and import `n8n_intake.json` into an isolated n8n instance, configuring Header Auth credentials. The n8n workflow is a template, not runtime-validated here.
+
+## Integration status
+- **Clay:** live 20-company search and custom evidence enrichment, results kept private.
+- **HubSpot:** CSV upsert preview and local CRM state; no write to a real portal; a dedicated test portal is required to exercise the live connector.
+- **Lemlist:** campaign drafts exported to CSV; no campaign created in a live workspace and no sends.
+- **Claude:** structured-output adapter with mocked transport test; actual API usage requires opt-in credentials.
+- **Sales Navigator:** input schema inspired by account exports, no direct integration claimed.
+- **n8n:** importable authenticated webhook template; Python endpoint tested.
+
+See [Prompt design and review](PROMPTS.md) for the reasoning and human gates.

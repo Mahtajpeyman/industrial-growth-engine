@@ -1,0 +1,16 @@
+test_claude_transport_contract (test_growth_engine.TestV2.test_claude_transport_contract) ... ok
+test_full_demo (test_growth_engine.TestV2.test_full_demo) ... ok
+test_http_auth_and_replay (test_growth_engine.TestV2.test_http_auth_and_replay) ... ok
+test_invalid_account (test_growth_engine.TestV2.test_invalid_account) ... ok
+test_no_draft_for_tier_b (test_growth_engine.TestV2.test_no_draft_for_tier_b) ... ok
+test_replay_conflict (test_growth_engine.TestV2.test_replay_conflict) ... ok
+test_reply_rules (test_growth_engine.TestV2.test_reply_rules) ... ok
+test_review_gate_and_suppression (test_growth_engine.TestV2.test_review_gate_and_suppression) ... ok
+test_synthetic_source_and_no_pii (test_growth_engine.TestV2.test_synthetic_source_and_no_pii) ... ok
+test_unknown_not_negative (test_growth_engine.TestV2.test_unknown_not_negative) ... ok
+test_upsert_and_dedupe (test_growth_engine.TestV2.test_upsert_and_dedupe) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.610s
+
+OK
