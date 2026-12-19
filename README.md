@@ -6,6 +6,8 @@ A privacy-first B2B growth engineering portfolio project. The hypothetical produ
 
 [Open live interactive benchmark dashboard](https://mahtajpeyman.github.io/industrial-growth-engine/demo/) · [Benchmark results](reports/benchmark/benchmark.json) · [Workflow](integrations/n8n/n8n_intake.json)
 
+[Architecture and product direction](docs/ARCHITECTURE.md)
+
 ## Repository structure
 
 Start with the live demo, then use the links below to locate the implementation or supporting evidence. In GitHub, press **T** (Go to file) to search by filename, or use these direct folder links.
