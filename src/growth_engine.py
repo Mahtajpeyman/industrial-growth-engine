@@ -9,7 +9,7 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlparse
 from hmac import compare_digest
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 WEIGHTS = {'solution_fit':35,'b2b':25,'growth_need':25,'scale':15}
 SCHEMA = '''CREATE TABLE IF NOT EXISTS accounts (domain TEXT PRIMARY KEY, company TEXT, segment TEXT, role TEXT, signals TEXT, evidence TEXT, score_min INTEGER, score_max INTEGER, coverage INTEGER, tier TEXT, research TEXT, updated_at TEXT DEFAULT CURRENT_TIMESTAMP);
 CREATE TABLE IF NOT EXISTS events(event_id TEXT PRIMARY KEY, digest TEXT NOT NULL, result TEXT NOT NULL);
@@ -168,7 +168,7 @@ def export_report(path,out,benchmark):
         fields=['domain','company','segment','role','score_min','score_max','coverage','tier']; w=csv.DictWriter(f,fields,extrasaction='ignore'); w.writeheader(); w.writerows(data['accounts'])
     with (out/'campaign_drafts_preview.csv').open('w',newline='') as f:
         fields=['domain','subject','body','status','reply_category','next_action']; w=csv.DictWriter(f,fields,extrasaction='ignore'); w.writeheader(); w.writerows(data['drafts'])
-    template=(ROOT/'dashboard_template.html').read_text()
+    template=(ROOT/'demo'/'dashboard_template.html').read_text()
     payload=json.dumps(data,ensure_ascii=True).replace("<", "\\u003c")
     (out/'demo_dashboard.html').write_text(template.replace("__DEMO_DATA__",payload))
     return data

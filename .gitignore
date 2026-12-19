@@ -5,3 +5,12 @@ __pycache__/
 output/
 private/
 *.csv
+
+# Local build and test outputs
+/demo_output/
+/ci-output/
+/.pytest_cache/
+/.venv/
+*.py[cod]
+.env.*
+credentials*.json

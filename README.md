@@ -1,8 +1,33 @@
 # Industrial Growth Engine
 
+[![CI](https://github.com/Mahtajpeyman/industrial-growth-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/Mahtajpeyman/industrial-growth-engine/actions/workflows/ci.yml)
+
 A privacy-first B2B growth engineering portfolio project. The hypothetical product is sales-operations automation for vendors of industrial AI, robotics and factory automation. It is not a real employer, customer database or venture.
 
-[Open live interactive benchmark dashboard](https://mahtajpeyman.github.io/industrial-growth-engine/) · [Benchmark results](benchmark.json) · [Workflow](n8n_intake.json)
+[Open live interactive benchmark dashboard](https://mahtajpeyman.github.io/industrial-growth-engine/demo/) · [Benchmark results](reports/benchmark/benchmark.json) · [Workflow](integrations/n8n/n8n_intake.json)
+
+## Repository structure
+
+Start with the live demo, then use the links below to locate the implementation or supporting evidence. In GitHub, press **T** (Go to file) to search by filename, or use these direct folder links.
+
+| Directory | Contents |
+|---|---|
+| [src/](src/) | Application logic: validation, qualification, storage, research and outreach review. |
+| [tests/](tests/) | Automated regression tests; opt-in n8n runtime test in `tests/integration/`. |
+| [integrations/n8n/](integrations/n8n/) | Importable n8n workflow templates; no secrets. |
+| [docs/](docs/) | Case studies, engineering rationale and integration notes. |
+| [reports/](reports/) | Committed benchmark outputs and historical test evidence. |
+| [demo/](demo/) | Interactive browser demo and dashboard generation template. |
+| [.github/workflows/](.github/workflows/) | Automated test and build checks. |
+
+### Review checklist
+
+1. [Interactive demo](https://mahtajpeyman.github.io/industrial-growth-engine/demo/) — try account scoring and outreach review.
+2. [Prompt design](docs/PROMPTS.md) — understand project decisions and constraints.
+3. [Core engine](src/growth_engine.py) and [automated tests](tests/) — inspect the implementation.
+4. [Benchmark outputs](reports/benchmark/) and [historical run logs](reports/history/) — inspect evidence; historical logs are not the current CI result.
+5. [Restructure verification](reports/verification.md) — 15 passing automated tests and successful local demo build.
+6. [GitHub Actions](https://github.com/Mahtajpeyman/industrial-growth-engine/actions) — current test and build status.
 
 ## Business question
 
@@ -44,11 +69,11 @@ The optional Claude adapter uses a structured prompt and rejects malformed outpu
 ## Run locally
 Python 3.10+; standard library only.
 ```bash
-python -m unittest -v
-python growth_engine.py demo --db demo.db --out output
+python -m unittest discover -s tests -p 'test_*.py' -v
+python -m src.growth_engine demo --db demo.db --out output
 # Open output/demo_dashboard.html locally
 ```
-The database path must not already exist. For webhook tests run `GTM_TOKEN=local-test-secret python growth_engine.py serve` and import `n8n_intake.json` into an isolated n8n instance, configuring Header Auth credentials. The webhook returns the Python API status and response body. The native n8n runtime test generates temporary credentials, starts both services on loopback, and sends 100 fictional accounts through the published workflow. Run with n8n 2.50.15 installed: `python test_n8n_runtime.py`. See [runtime evidence](N8N_TEST_RESULTS.txt). The instance is shut down after testing.
+The database path must not already exist. For webhook tests run `GTM_TOKEN=local-test-secret python -m src.growth_engine serve` and import `integrations/n8n/n8n_intake.json` into an isolated n8n instance, configuring Header Auth credentials. The webhook returns the Python API status and response body. The native n8n runtime test generates temporary credentials, starts both services on loopback, and sends 100 fictional accounts through the published workflow. Run with n8n 2.50.15 installed: `python -m tests.integration.n8n_runtime`. See [runtime evidence](reports/history/N8N_TEST_RESULTS.txt). The instance is shut down after testing.
 
 ## Integration status
 - **Clay:** live 20-company search and custom evidence enrichment, results kept private.
@@ -58,4 +83,4 @@ The database path must not already exist. For webhook tests run `GTM_TOKEN=local
 - **Sales Navigator:** input schema inspired by account exports, no direct integration claimed.
 - **n8n:** native runtime verified with 100 accounts, authenticated webhook, score validation, correct 201/200/400/403 responses, replay protection, upsert and invalid input rejection. No persistent hosted n8n service.
 
-See [Prompt design and review](PROMPTS.md) for the reasoning and human gates.
+See [Prompt design and review](docs/PROMPTS.md) for the reasoning and human gates.

@@ -2,7 +2,7 @@ import json, tempfile, threading, unittest
 from pathlib import Path
 from urllib.request import Request,urlopen
 from urllib.error import HTTPError
-import growth_engine as g
+from src import growth_engine as g
 
 class TestV2(unittest.TestCase):
     def setUp(self):

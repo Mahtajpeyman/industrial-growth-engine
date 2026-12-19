@@ -12,9 +12,9 @@ import time
 import urllib.error
 import urllib.request
 from pathlib import Path
-import growth_engine as g
+from src import growth_engine as g
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[2]
 
 def free_port():
     with socket.socket() as sock:
@@ -62,7 +62,7 @@ def main():
                    N8N_TEMPLATES_ENABLED="false", N8N_ENCRYPTION_KEY=secrets.token_hex(32),
                    N8N_SECURE_COOKIE="false", GTM_TOKEN=token,
                    N8N_RUNNERS_ENABLED="false", N8N_PERSONALIZATION_ENABLED="false")
-        workflow = json.loads((ROOT / "n8n_intake.json").read_text())
+        workflow = json.loads((ROOT / "integrations" / "n8n" / "n8n_intake.json").read_text())
         workflow["id"] = "GrowthIntake0001"
         credential = {"id":"GrowthHeader0001", "name":"Ephemeral test authorization",
                       "type":"httpHeaderAuth", "data":{"name":"Authorization", "value":"Bearer "+token}}
@@ -81,7 +81,7 @@ def main():
         processes=[]
         try:
             with (tmp/"engine.log").open("w") as elog, (tmp/"n8n.log").open("w") as nlog:
-                p=subprocess.Popen(["python3",str(ROOT/"growth_engine.py"),"serve","--db",str(tmp/"engine.db"),"--port",str(engine_port)],env=env,stdout=elog,stderr=subprocess.STDOUT); processes.append(p)
+                p=subprocess.Popen(["python3",str(ROOT/"src"/"growth_engine.py"),"serve","--db",str(tmp/"engine.db"),"--port",str(engine_port)],env=env,stdout=elog,stderr=subprocess.STDOUT); processes.append(p)
                 n=subprocess.Popen([binary,"start"],env=env,stdout=nlog,stderr=subprocess.STDOUT); processes.append(n)
                 wait_ready(n8n+"/healthz",n)
                 rows=g.source_accounts()
