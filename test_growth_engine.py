@@ -46,6 +46,22 @@ class TestV2(unittest.TestCase):
                 with urlopen(Request(url+'/webhook/accounts',data=payload,headers={'Authorization':'Bearer test-secret','Content-Type':'application/json'})) as resp: self.assertEqual(resp.status,expected)
             with urlopen(Request(url+'/api/metrics',headers={'Authorization':'Bearer test-secret'})) as r: self.assertEqual(json.load(r)['accounts'],1)
         finally:s.shutdown();s.server_close();th.join()
+    def test_malformed_structured_output(self):
+        for value in [[], ['hypothesis','discovery_question'], {'hypothesis':'   ','discovery_question':'Question?'}, None]:
+            response={'content':[{'type':'text','text':json.dumps(value)}]}
+            with self.assertRaises(ValueError): g.research(self.rows[0],'claude',lambda req:response)
+    def test_score_strict_types(self):
+        for value in [1,'true',[],{}]:
+            with self.assertRaises(ValueError): g.score({**dict.fromkeys(g.WEIGHTS,True),next(iter(g.WEIGHTS)):value})
+    def test_conservative_reply(self):
+        for msg,expected in [(None,'unknown'),("Don't schedule a meeting",'unknown'),("Do not contact me",'unsubscribe'),("opt-out",'unsubscribe'),("No longer interested",'not_interested')]:
+            self.assertEqual(g.classify_reply(msg),expected)
+    def test_claude_review_cases(self):
+        for message,expected in [('Not really interested','unknown'),('Please take me off your list','unsubscribe'),('STOP','unsubscribe'),('Can we schedule a meeting later this week?','interested'),('Thanks, no.\n> Would you book a demo?','unknown'),('abmelden','unsubscribe')]:
+            self.assertEqual(g.classify_reply(message),expected)
+        with self.assertRaises(ValueError): g.score({})
+        payload={'content':[{'type':'text','text':'{"hypothesis":"Demo","discovery_question":"Question?"}'}],'stop_reason':'max_tokens'}
+        with self.assertRaises(ValueError): g.research(self.rows[0],'claude',lambda req:payload)
     def test_full_demo(self):
         m=g.demo(Path(self.tmp.name)/'demo.db',Path(self.tmp.name)/'out')['metrics']; self.assertEqual(m['accounts'],100); self.assertEqual(m['benchmark']['replayed'],1); self.assertEqual(m['live_crm_writes'],0); self.assertEqual(sum(m['draft_statuses'].values()),40)
 
