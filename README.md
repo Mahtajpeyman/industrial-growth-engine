@@ -8,6 +8,10 @@ A privacy-first B2B growth engineering portfolio project. The hypothetical produ
 
 [Architecture and product direction](docs/ARCHITECTURE.md)
 
+## My role
+
+I defined what to build and guided the work through my requests; AI produced the implementation. This version is a first pass, and what I would change is its depth.
+
 ## Repository structure
 
 Start with the live demo, then use the links below to locate the implementation or supporting evidence. In GitHub, press **T** (Go to file) to search by filename, or use these direct folder links.
