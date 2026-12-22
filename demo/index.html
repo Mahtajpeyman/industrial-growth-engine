@@ -30,7 +30,10 @@ details{background:#fff;border-radius:14px;padding:16px 22px;margin-top:14px}sum
 .bar{height:8px;background:var(--bg);border-radius:6px;overflow:hidden}.bar span{display:block;height:100%;background:var(--v)}
 .controls{display:grid;grid-template-columns:2fr 1fr;gap:10px;margin:14px 0}.scroll{overflow:auto;max-height:420px}
 table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line)}
-@media(max-width:880px){.hgrid,.steps,.grid{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}.hero{padding:32px 16px}main{padding:32px 16px}}
+@media(max-width:880px){.steps,.grid{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}.hero{padding:32px 16px}main{padding:32px 16px}}
+
+@media(min-width:621px) and (max-width:880px){.hgrid{gap:12px;grid-template-columns:1fr 1.1fr}h1{font-size:2.1rem}.hero p{font-size:.92rem}.card-pick{padding:12px 14px}#radar text{font-size:21px}#radar{overflow:visible}}
+@media(max-width:620px){.hgrid{display:flex;flex-direction:column;align-items:stretch;gap:0}.hgrid>div{display:contents}.hgrid h1{order:1}#radar{order:2;max-width:420px;margin:0 auto;overflow:visible}#radar text{font-size:22px}.hgrid p{order:3}.card-pick{order:4;margin-top:4px}.cta{order:5;align-self:flex-start}.key{order:6}.hgrid .fine{order:7}}
 </style></head><body><header class="hero"><div class="wrap hgrid"><div>
 <h1>Who should sales call first?</h1>
 <p>100 fictional industrial accounts on one radar. The closer a dot is to the centre, the higher its priority. Pick any dot.</p>
@@ -38,7 +41,7 @@ table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{text-align:left;
 <a class="cta" href="#sandbox">Work this account</a>
 <div class="key"><span><i style="background:var(--a)"></i>Tier A</span><span><i style="background:var(--b)"></i>Tier B</span><span><i style="background:var(--c)"></i>Tier C</span></div>
 <p class="fine">Industrial Growth Engine. Synthetic data, no live outreach, built with AI assistance.</p>
-</div><svg id="radar" viewBox="0 0 600 600" aria-label="Radar of 100 fictional accounts by priority"></svg></div></header>
+</div><svg id="radar" viewBox="-40 -20 680 640" aria-label="Radar of 100 fictional accounts by priority"></svg></div></header>
 <main class="wrap">
 <section id="sandbox"><h2>From account to reply</h2><p class="fine">Change the evidence and watch the dot move on the radar. Everything is simulated in your browser.</p>
 <div class="steps">
@@ -57,7 +60,7 @@ const segs=[...new Set(A.map(a=>a.segment))],C={A:'#ff7a85',B:'#ffd166',C:'#6f6a
 for(const r of [120,212,265])add('circle',{cx:300,cy:300,r,fill:'none',stroke:'#ffffff24'});
 const pt=(r,t)=>[300+r*Math.cos(t),300+r*Math.sin(t)],span=2*Math.PI/segs.length;
 segs.forEach((s,i)=>{const [x,y]=pt(265,i*span-Math.PI/2);add('line',{x1:300,y1:300,x2:x,y2:y,stroke:'#ffffff1f'});
- const [tx,ty]=pt(284,(i+.5)*span-Math.PI/2);add('text',{x:tx,y:ty,fill:'#c3bde4','font-size':15,'text-anchor':'middle'}).textContent=s});
+ const [tx,ty]=pt(302,(i+.5)*span-Math.PI/2);add('text',{x:tx,y:ty,fill:'#c3bde4','font-size':15,'text-anchor':'middle'}).textContent=s});
 const g=add('linearGradient',{id:'sw',x1:0,y1:0,x2:1,y2:1},add('defs',{}));add('stop',{offset:0,'stop-color':'#9d8cff','stop-opacity':0},g);add('stop',{offset:1,'stop-color':'#9d8cff','stop-opacity':.35},g);
 add('path',{d:'M300 300 L565 300 A265 265 0 0 1 487 487 Z',fill:'url(#sw)',class:'sweep'});
 const seen={},n={};A.forEach(a=>{const k=a.segment+a.tier;n[k]=(n[k]||0)+1});
