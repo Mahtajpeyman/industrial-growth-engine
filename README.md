@@ -1,10 +1,10 @@
 # Industrial Growth Engine
 
-[![CI](https://github.com/Mahtajpeyman/industrial-growth-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/Mahtajpeyman/industrial-growth-engine/actions/workflows/ci.yml)
+[![CI](https://github.com/MoniPeyman/industrial-growth-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/MoniPeyman/industrial-growth-engine/actions/workflows/ci.yml)
 
 A privacy-first B2B growth engineering portfolio project. The hypothetical product is sales-operations automation for vendors of industrial AI, robotics and factory automation. It is not a real employer, customer database or venture.
 
-[Open live interactive benchmark dashboard](https://mahtajpeyman.github.io/industrial-growth-engine/demo/) · [Benchmark results](reports/benchmark/benchmark.json) · [Workflow](integrations/n8n/n8n_intake.json)
+[Open live interactive benchmark dashboard](https://monipeyman.github.io/industrial-growth-engine/demo/) · [Benchmark results](reports/benchmark/benchmark.json) · [Workflow](integrations/n8n/n8n_intake.json)
 
 [Architecture and product direction](docs/ARCHITECTURE.md)
 
@@ -24,12 +24,12 @@ Start with the live demo, then use the links below to locate the implementation 
 
 ### Review checklist
 
-1. [Interactive demo](https://mahtajpeyman.github.io/industrial-growth-engine/demo/) — try account scoring and outreach review.
+1. [Interactive demo](https://monipeyman.github.io/industrial-growth-engine/demo/) — try account scoring and outreach review.
 2. [Prompt design](docs/PROMPTS.md) — understand project decisions and constraints.
 3. [Core engine](src/growth_engine.py) and [automated tests](tests/) — inspect the implementation.
 4. [Benchmark outputs](reports/benchmark/) and [historical run logs](reports/history/) — inspect evidence; historical logs are not the current CI result.
 5. [Restructure verification](reports/verification.md) — 15 passing automated tests and successful local demo build.
-6. [GitHub Actions](https://github.com/Mahtajpeyman/industrial-growth-engine/actions) — current test and build status.
+6. [GitHub Actions](https://github.com/MoniPeyman/industrial-growth-engine/actions) — current test and build status.
 
 ## Business question
 
