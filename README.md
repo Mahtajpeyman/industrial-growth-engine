@@ -2,42 +2,22 @@
 
 [![CI](https://github.com/MoniPeyman/industrial-growth-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/MoniPeyman/industrial-growth-engine/actions/workflows/ci.yml)
 
-A privacy-first B2B growth engineering portfolio project. The hypothetical product is sales-operations automation for vendors of industrial AI, robotics and factory automation. It is not a real employer, customer database or venture.
+Which industrial accounts should a small sales team call first, and how do you keep duplicates and weak data out of the outreach queue?
 
-[Open live interactive benchmark dashboard](https://monipeyman.github.io/industrial-growth-engine/demo/) · [Benchmark results](reports/benchmark/benchmark.json) · [Workflow](integrations/n8n/n8n_intake.json)
+This project answers that on invented data. The product being sold (sales-operations automation for industrial AI, robotics and factory automation vendors) is hypothetical.
 
-[Architecture and product direction](docs/ARCHITECTURE.md)
+**[Open the live demo](https://monipeyman.github.io/industrial-growth-engine/demo/)**: pick an account on the radar, change its evidence, review a draft and classify a reply.
 
 ## My role
 
-I defined what to build and guided the work through my requests; AI produced the implementation. This version is a first pass, and what I would change is its depth.
+I set the goal and directed the work through my requests. AI wrote the code. This is a first version; the next thing I would improve is the depth of the analysis behind the scoring.
 
-## Repository structure
+## Where to look
 
-Start with the live demo, then use the links below to locate the implementation or supporting evidence. In GitHub, press **T** (Go to file) to search by filename, or use these direct folder links.
-
-| Directory | Contents |
-|---|---|
-| [src/](src/) | Application logic: validation, qualification, storage, research and outreach review. |
-| [tests/](tests/) | Automated regression tests; opt-in n8n runtime test in `tests/integration/`. |
-| [integrations/n8n/](integrations/n8n/) | Importable n8n workflow templates; no secrets. |
-| [docs/](docs/) | Case studies, engineering rationale and integration notes. |
-| [reports/](reports/) | Committed benchmark outputs and historical test evidence. |
-| [demo/](demo/) | Interactive browser demo and dashboard generation template. |
-| [.github/workflows/](.github/workflows/) | Automated test and build checks. |
-
-### Review checklist
-
-1. [Interactive demo](https://monipeyman.github.io/industrial-growth-engine/demo/) — try account scoring and outreach review.
-2. [Prompt design](docs/PROMPTS.md) — understand project decisions and constraints.
-3. [Core engine](src/growth_engine.py) and [automated tests](tests/) — inspect the implementation.
-4. [Benchmark outputs](reports/benchmark/) and [historical run logs](reports/history/) — inspect evidence; historical logs are not the current CI result.
-5. [Restructure verification](reports/verification.md) — 15 passing automated tests and successful local demo build.
-6. [GitHub Actions](https://github.com/MoniPeyman/industrial-growth-engine/actions) — current test and build status.
-
-## Business question
-
-Which industrial technology vendors should a small growth team research first, and how can we keep low-confidence data and duplicate accounts out of the outbound queue?
+- [Scoring engine](src/growth_engine.py) and [tests](tests/)
+- [n8n workflow](integrations/n8n/n8n_intake.json) and [architecture](docs/ARCHITECTURE.md)
+- [Prompt design](docs/PROMPTS.md)
+- [Benchmark results](reports/benchmark/benchmark.json) and [run logs](reports/history/)
 
 ## Results and evidence
 | Evaluation | Result | Scope |
