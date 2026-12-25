@@ -69,11 +69,17 @@ const home=A.map(a=>{const k=a.segment+a.tier,j=seen[k]=(seen[k]??-1)+1;return p
 const dots=A.map((a,i)=>{const d=add('circle',{cx:home[i][0],cy:home[i][1],r:6,fill:C[a.tier],class:'dot',tabindex:0,role:'button','aria-label':a.company+', '+a.segment+', tier '+a.tier});
  add('title',{},d).textContent=a.company+', tier '+a.tier;const go=()=>{sel.value=i;sel.dispatchEvent(new Event('change'))};d.onclick=go;d.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}};return d});
 const ring=add('circle',{r:13,fill:'none',stroke:'#fff','stroke-width':2.5,'pointer-events':'none'});
+// Keep the visual tier, accessible name and hover tooltip in sync.
+function setDotTier(i,tier){
+ const dot=dots[i],a=A[i];dot.setAttribute('fill',C[tier]);
+ dot.setAttribute('aria-label',a.company+', '+a.segment+', tier '+tier);
+ dot.querySelector('title').textContent=a.company+', tier '+tier;
+}
 function show(){const i=Number(sel.value)||0,d=dots[i],a=A[i];ring.setAttribute('cx',d.getAttribute('cx'));ring.setAttribute('cy',d.getAttribute('cy'));
  $('p-name').textContent=a.company;$('p-info').textContent=a.segment+'. '+$('s-score').textContent}
 sel.addEventListener('change',show);
 $('s-apply').addEventListener('click',()=>{const i=Number(sel.value),m=$('s-score').textContent.match(/Tier (\w)/);if(!m||!BAND[m[1]])return;
- const [x,y]=place(A[i].segment,m[1],7,15);dots[i].setAttribute('cx',x);dots[i].setAttribute('cy',y);dots[i].setAttribute('fill',C[m[1]]);show()});
-$('s-reset').addEventListener('click',()=>{dots.forEach((d,i)=>{d.setAttribute('cx',home[i][0]);d.setAttribute('cy',home[i][1]);d.setAttribute('fill',C[A[i].tier])});setTimeout(show)});
+ const [x,y]=place(A[i].segment,m[1],7,15);dots[i].setAttribute('cx',x);dots[i].setAttribute('cy',y);setDotTier(i,m[1]);show()});
+$('s-reset').addEventListener('click',()=>{dots.forEach((d,i)=>{d.setAttribute('cx',home[i][0]);d.setAttribute('cy',home[i][1]);setDotTier(i,A[i].tier)});setTimeout(show)});
 show()})();
 </script></body></html>
